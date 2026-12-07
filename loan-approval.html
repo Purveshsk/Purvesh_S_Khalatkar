@@ -1,0 +1,164 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Loan Approval Prediction System</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Projects</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="index.html">PROJECTS</a></li>
+							<li><a href="generic.html">ABOUT ME</a></li>
+						<!--	<li><a href="elements.html">Elements Reference</a></li>-->
+						</ul>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/purvesh-khalatkar" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="mailto:purveshkhalatkar@gmail.com"><i class="fa-solid fa-envelope"></i></a></li>
+							<li><a href="https://github.com/Purveshsk" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Post -->
+							<section class="post">
+								<header class="major">
+									<span class="date">Industry Project</span>
+									<h1>Loan Approval<br />Prediction System</h1>
+									<p>An end-to-end machine learning system that predicts loan approval decisions, explains every
+										prediction, reports how confident the model is, and serves results through a production API.</p>
+								</header>
+								<div class="image main"><img src="images/loan-approval.jpg" alt="Loan Approval Prediction System" /></div>
+
+								<h2>Overview</h2>
+								<p>Lending teams need decisions that are not only accurate but also explainable and auditable. This project
+									delivered a loan approval model trained on 20K historical loan records, wrapped in an inference pipeline
+									that returns each decision together with a bootstrap confidence interval and the top-5 SHAP drivers behind it.
+									The model is served through FastAPI and containerized with Docker for scalable, client-facing predictions.</p>
+
+								<h2>Feature Engineering</h2>
+								<ul>
+									<li>Outlier capping and log transforms for skewed financial variables.</li>
+									<li>Median imputation for missing values.</li>
+									<li>Derived features such as total months employed.</li>
+									<li>SMOTE-Tomek resampling to handle class imbalance, applied inside the training pipeline so it never leaks into validation folds.</li>
+								</ul>
+
+								<h2>Modelling</h2>
+								<p>Four models were benchmarked: Logistic Regression, SVM, XGBoost and Random Forest. Hyperparameters were tuned with
+									RandomizedSearchCV using 5-fold cross-validation scored on F1, with experiments tracked in MLflow.
+									The tuned Random Forest improved accuracy from <b>80% to 88%</b>.</p>
+
+								<h2>Explainable, Uncertainty-Aware Inference</h2>
+								<ul>
+									<li><b>Confidence interval:</b> 100 bootstrap-resampled Random Forest models score each application; the 2.5th&ndash;97.5th
+										percentile of their probabilities gives a 95% interval around every decision.</li>
+									<li><b>Explanations:</b> SHAP TreeExplainer returns the top-5 drivers of each prediction, with one-hot encoded
+										features summed back to their original variable so explanations stay readable.</li>
+								</ul>
+
+								<h2>Deployment</h2>
+								<p>The pipeline is exposed as a REST API built with FastAPI and packaged in a Docker container, so the same
+									model runs identically across environments and can scale with demand.</p>
+
+								<h2>Tech Stack</h2>
+								<p>Python &middot; Pandas &middot; Scikit-learn &middot; imbalanced-learn &middot; XGBoost &middot; SHAP &middot; MLflow &middot; FastAPI &middot; Docker</p>
+
+								<p><i>The original code and data are confidential, so they are not published here.</i></p>
+
+								<ul class="actions special">
+									<li><a href="index.html" class="button">Back to Projects</a></li>
+								</ul>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<!-- <footer id="footer">
+						<section>
+							<form method="post" action="#">
+								<div class="fields">
+									<div class="field">
+										<label for="name">Name</label>
+										<input type="text" name="name" id="name" />
+									</div>
+									<div class="field">
+										<label for="email">Email</label>
+										<input type="text" name="email" id="email" />
+									</div>
+									<div class="field">
+										<label for="message">Message</label>
+										<textarea name="message" id="message" rows="3"></textarea>
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Send Message" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>Address</h3>
+								<p>1234 Somewhere Road #87257<br />
+								Nashville, TN 00000-0000</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="#">(000) 000-0000</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="#">info@untitled.tld</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="#" class="icon brands alt fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
+									<li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer> -->
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Data Science Portfolio</li><li>Design Help Taken From: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
